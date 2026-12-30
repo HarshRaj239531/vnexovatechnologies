@@ -1,33 +1,3 @@
-@php
-    $pageKey = trim($__env->yieldContent('page_key', 'home'));
-    $bootstrap = [
-        'page' => $pageKey,
-        'company' => $company,
-        'routes' => [
-            'home' => route('home'),
-            'about' => route('about'),
-            'services' => route('services'),
-            'ventures' => route('ventures'),
-            'contact' => route('contact'),
-            'contactStore' => route('contact.store'),
-            'privacy' => route('privacy'),
-            'terms' => route('terms'),
-        ],
-        'formState' => [
-            'csrfToken' => csrf_token(),
-            'success' => session('inquiry_success'),
-            'selectedTopic' => request('topic', 'general'),
-            'old' => [
-                'name' => old('name'),
-                'email' => old('email'),
-                'organization' => old('organization'),
-                'topic' => old('topic'),
-                'message' => old('message'),
-            ],
-            'errors' => $errors->getMessages(),
-        ],
-    ];
-@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -44,15 +14,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    @viteReactRefresh
-    @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
 </head>
 <body>
-    <div id="app">
-        @yield('seo_fallback')
-    </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <script id="app-bootstrap" type="application/json">{!! json_encode($bootstrap, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    @include('partials.header', ['company' => $company])
+
+    <main id="main-content">
+        @yield('content')
+    </main>
+
+    @include('partials.footer', ['company' => $company])
+
+    <script src="{{ asset('assets/js/site.js') }}" defer></script>
 </body>
 </html>

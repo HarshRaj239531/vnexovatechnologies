@@ -27,13 +27,14 @@ class CompanyWebsiteTest extends TestCase
 
             $response->assertOk();
             $response->assertSee($expectedText, escape: false);
-            $response->assertSee('app-bootstrap', escape: false);
+            $response->assertDontSee('@vite', escape: false);
+            $response->assertDontSee('/build/assets/', escape: false);
             $response->assertDontSee('config/company.php', escape: false);
             $response->assertDontSee('this repository', escape: false);
         }
     }
 
-    public function test_home_page_bootstraps_elite_eline_ind_and_react_bundle(): void
+    public function test_home_page_highlights_elite_eline_ind_and_pure_php_assets(): void
     {
         $response = $this->get('/');
 
@@ -41,7 +42,11 @@ class CompanyWebsiteTest extends TestCase
         $response->assertSee('Elite', escape: false);
         $response->assertSee('Unified Service Experience', escape: false);
         $response->assertSee('eline.ind', escape: false);
-        $response->assertSee('/build/assets/', escape: false);
+        $response->assertSee('assets/css/site.css', escape: false);
+        $response->assertSee('assets/js/site.js', escape: false);
+        $response->assertSee('assets/images/hero-monolith.jpg', escape: false);
+        $response->assertSee('assets/images/venture-eline.jpg', escape: false);
+        $response->assertSee('assets/images/studio-craft.jpg', escape: false);
     }
 
     public function test_valid_elite_inquiry_is_stored_and_redirects_with_confirmation(): void

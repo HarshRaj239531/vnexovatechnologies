@@ -1,0 +1,67 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="{{ route('home') }}" class="brand" aria-label="{{ $company['name'] }} Home">
+                    <span class="brand__mark" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                            <path d="M4.5 5.5L10.9 18.5H13.1L19.5 5.5H16.2L12 14.3L7.8 5.5H4.5Z" fill="#F4F3EF"/>
+                            <rect x="10.4" y="4" width="3.2" height="3.2" rx="0.6" fill="#1A4BFF"/>
+                        </svg>
+                    </span>
+                    <span class="brand__text">
+                        <span class="brand__name">{{ $company['short_name'] }}</span>
+                        <span class="brand__sub">Technologies</span>
+                    </span>
+                </a>
+                <p class="footer-copy">
+                    The main informative corporate website for {{ $company['name'] }}—presenting our capabilities, standards, flagship project Elite, and companion venture eline.ind.
+                </p>
+            </div>
+
+            <div>
+                <h2 class="footer-col-title">Company</h2>
+                <ul class="footer-links">
+                    <li><a href="{{ route('home') }}">Home</a></li>
+                    <li><a href="{{ route('about') }}">About Us</a></li>
+                    <li><a href="{{ route('services') }}">Services</a></li>
+                    <li><a href="{{ route('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-col-title">Projects</h2>
+                <ul class="footer-links">
+                    <li><a href="{{ route('ventures') }}">Projects &amp; Ecosystem</a></li>
+                    <li><a href="{{ route('ventures') }}#elite">Project Elite</a></li>
+                    <li><a href="{{ route('ventures') }}#eline-ind">eline.ind</a></li>
+                    <li><a href="{{ route('home') }}#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-col-title">Connect</h2>
+                <ul class="footer-links">
+                    @if (! empty($company['email']))
+                        <li><a href="mailto:{{ $company['email'] }}">{{ $company['email'] }}</a></li>
+                    @endif
+                    @if (! empty($company['phone']))
+                        <li><a href="tel:{{ preg_replace('/\s+/', '', $company['phone']) }}">{{ $company['phone'] }}</a></li>
+                    @endif
+                    <li style="color: var(--ink-light-muted);">{{ $company['location'] }}</li>
+                    <li style="color: var(--ink-light-muted); font-size: 0.82rem;">{{ $company['hours'] }}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; {{ date('Y') }} {{ $company['name'] }}. All rights reserved.</span>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="{{ route('privacy') }}">Privacy Policy</a>
+                <a href="{{ route('terms') }}">Terms of Use</a>
+            </div>
+        </div>
+
+        <div class="footer-wordmark" aria-hidden="true">{{ $company['short_name'] }}</div>
+    </div>
+</footer>

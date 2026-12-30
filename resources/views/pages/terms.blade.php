@@ -1,11 +1,43 @@
 @extends('layouts.site')
 
-@section('page_key', 'terms')
 @section('title', 'Terms of Use — '.$company['name'])
 @section('meta_description', 'Terms governing use of the '.$company['name'].' informative corporate website.')
 
-@section('seo_fallback')
-    <main>
-        <h1>Terms of Use — {{ $company['name'] }}</h1>
-    </main>
+@section('content')
+    <section class="page-hero">
+        <div class="hero__grid-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="page-hero__inner">
+                <p class="eyebrow eyebrow--dark">Legal</p>
+                <h1 class="page-title">Terms of Use</h1>
+                <p class="page-hero__lead">
+                    Straightforward terms for browsing and using the {{ $company['name'] }} informative corporate website.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--alabaster">
+        <div class="container">
+            <div class="prose">
+                <h2>Informative Purpose</h2>
+                <p>
+                    All content published on this website is provided for general informational purposes regarding {{ $company['name'] }}, what our company does, flagship project <strong style="color: var(--ink);">Elite</strong>, and companion venture <strong style="color: var(--ink);">eline.ind</strong>. Nothing here constitutes a binding service agreement unless formalized in writing.
+                </p>
+
+                <h2>Acceptable Use</h2>
+                <ul>
+                    <li>Do not attempt to disrupt, overload, probe, or bypass security controls on this website.</li>
+                    <li>Do not submit automated spam or misleading inquiries through the contact form.</li>
+                    <li>Do not reproduce brand graphics or proprietary copy without permission.</li>
+                </ul>
+
+                <h2>Updates &amp; Contact</h2>
+                <p>
+                    Questions regarding these terms may be directed to
+                    <a href="mailto:{{ $company['email'] }}" style="color: var(--sapphire); text-decoration: underline;">{{ $company['email'] }}</a>.
+                </p>
+            </div>
+        </div>
+    </section>
 @endsection
