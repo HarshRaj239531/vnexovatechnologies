@@ -31,24 +31,36 @@
 
                     <div class="contact-meta contact-meta--light">
                         @if (! empty($company['email']))
-                            <div class="contact-meta__row">
-                                <span class="contact-meta__label">Email</span>
-                                <a href="mailto:{{ $company['email'] }}" class="contact-meta__value">{{ $company['email'] }}</a>
+                            <div class="contact-row">
+                                <span class="contact-row__icon">@include('partials.icon', ['name' => 'mail'])</span>
+                                <div>
+                                    <span class="contact-meta__label">Email</span>
+                                    <a href="mailto:{{ $company['email'] }}" class="contact-meta__value">{{ $company['email'] }}</a>
+                                </div>
                             </div>
                         @endif
                         @if (! empty($company['phone']))
-                            <div class="contact-meta__row">
-                                <span class="contact-meta__label">Phone</span>
-                                <a href="tel:{{ preg_replace('/\s+/', '', $company['phone']) }}" class="contact-meta__value">{{ $company['phone'] }}</a>
+                            <div class="contact-row">
+                                <span class="contact-row__icon">@include('partials.icon', ['name' => 'terminal'])</span>
+                                <div>
+                                    <span class="contact-meta__label">Phone</span>
+                                    <a href="tel:{{ preg_replace('/\s+/', '', $company['phone']) }}" class="contact-meta__value">{{ $company['phone'] }}</a>
+                                </div>
                             </div>
                         @endif
-                        <div class="contact-meta__row">
-                            <span class="contact-meta__label">Location</span>
-                            <span class="contact-meta__value">{{ $company['location'] }}</span>
+                        <div class="contact-row">
+                            <span class="contact-row__icon">@include('partials.icon', ['name' => 'map-pin'])</span>
+                            <div>
+                                <span class="contact-meta__label">Location</span>
+                                <span class="contact-meta__value">{{ $company['location'] }}</span>
+                            </div>
                         </div>
-                        <div class="contact-meta__row">
-                            <span class="contact-meta__label">Working Hours</span>
-                            <span class="contact-meta__value">{{ $company['hours'] }}</span>
+                        <div class="contact-row">
+                            <span class="contact-row__icon">@include('partials.icon', ['name' => 'clock'])</span>
+                            <div>
+                                <span class="contact-meta__label">Working Hours</span>
+                                <span class="contact-meta__value">{{ $company['hours'] }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>

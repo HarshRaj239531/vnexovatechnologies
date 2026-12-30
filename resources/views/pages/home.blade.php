@@ -100,22 +100,25 @@
 
         <div class="hero__rail">
             <div class="container hero__rail-grid">
-                <a href="#about" class="hero__rail-item">
-                    <span class="hero__rail-dot" aria-hidden="true"></span>
-                    <span>Who We Are</span>
-                </a>
-                <a href="#capabilities" class="hero__rail-item">
-                    <span class="hero__rail-dot" aria-hidden="true"></span>
-                    <span>What We Do</span>
-                </a>
-                <a href="#elite" class="hero__rail-item">
-                    <span class="hero__rail-dot" aria-hidden="true"></span>
-                    <span>Project Elite</span>
-                </a>
-                <a href="#contact" class="hero__rail-item">
-                    <span class="hero__rail-dot" aria-hidden="true"></span>
-                    <span>Direct Inquiries</span>
-                </a>
+                @foreach ([
+                    ['label' => 'Who We Are', 'sub' => 'Company Overview', 'href' => '#about'],
+                    ['label' => 'What We Do', 'sub' => 'Six Disciplines', 'href' => '#capabilities'],
+                    ['label' => 'Project Elite', 'sub' => 'Flagship Initiative', 'href' => '#elite'],
+                    ['label' => 'Direct Inquiries', 'sub' => 'Reach Our Team', 'href' => '#contact'],
+                ] as $rail)
+                    <a href="{{ $rail['href'] }}" class="hero__rail-item">
+                        <span class="hero__rail-left">
+                            <span class="hero__rail-dot" aria-hidden="true"></span>
+                            <span>
+                                <span class="hero__rail-title">{{ $rail['label'] }}</span>
+                                <span class="hero__rail-sub">{{ $rail['sub'] }}</span>
+                            </span>
+                        </span>
+                        <svg class="hero__rail-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                @endforeach
             </div>
         </div>
     </section>
@@ -132,6 +135,10 @@
                     <p class="about-body">
                         {{ $company['name'] }} is the parent company behind our technology services and independent digital initiatives. This website serves strictly as our informative corporate hub—giving clients, partners, and visitors a clear picture of what we do, how we operate, and the vision behind projects like <strong style="color: var(--ink);">Elite</strong> and <strong style="color: var(--ink);">eline.ind</strong>.
                     </p>
+
+                    <div class="about-callout">
+                        <strong style="color: var(--ink);">Focused separation:</strong> Corporate clarity on this site, while <strong>Project Elite</strong> and <strong>eline.ind</strong> evolve in dedicated product environments.
+                    </div>
 
                     <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1.75rem;">
                         <a href="{{ route('about') }}" class="text-link">
@@ -386,6 +393,19 @@
                         </div>
                         <h3>{{ $venture['name'] }}</h3>
                         <p>{{ $venture['summary'] }}</p>
+
+                        @if (! empty($venture['highlights']))
+                            <ul class="venture-card__list">
+                                @foreach ($venture['highlights'] as $item)
+                                    <li>
+                                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M3.2 8.2L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span>{{ $item }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
                     </article>
                 @endforeach
             </div>
@@ -499,19 +519,36 @@
 
                 @php $standardIcons = ['check-circle', 'lock', 'gauge', 'handshake']; @endphp
 
-                <div class="standards-grid" data-reveal>
-                    @foreach ($company['standards'] as $idx => $std)
-                        <article class="standard-card">
-                            <div>
-                                <span class="standard-card__icon">
-                                    @include('partials.icon', ['name' => $standardIcons[$idx % count($standardIcons)]])
-                                </span>
-                                <h3>{{ $std['title'] }}</h3>
-                                <p>{{ $std['description'] }}</p>
-                            </div>
-                            <div class="standard-card__rule" aria-hidden="true"></div>
-                        </article>
-                    @endforeach
+                <div>
+                    <div class="standards-grid" data-reveal>
+                        @foreach ($company['standards'] as $idx => $std)
+                            <article class="standard-card">
+                                <div>
+                                    <div class="standard-card__top">
+                                        <span class="standard-card__icon">
+                                            @include('partials.icon', ['name' => $standardIcons[$idx % count($standardIcons)]])
+                                        </span>
+                                        <span class="standard-card__tag">{{ $std['tag'] ?? 'Standard' }}</span>
+                                    </div>
+                                    <h3>{{ $std['title'] }}</h3>
+                                    <p>{{ $std['description'] }}</p>
+                                </div>
+                                <div class="standard-card__rule" aria-hidden="true"></div>
+                            </article>
+                        @endforeach
+                    </div>
+
+                    <div class="commitment-bar" data-reveal>
+                        <div style="font-size: 0.92rem; color: var(--ink-soft);">
+                            <strong style="color: var(--ink);">Consistent execution across every initiative:</strong> Corporate Hub, Project Elite, and eline.ind.
+                        </div>
+                        <a href="{{ route('about') }}" class="text-link">
+                            Read our principles
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -527,6 +564,19 @@
                     <p class="section-desc" style="margin-top: 1rem; max-width: 38ch;">
                         Key details about {{ $company['name'] }}, what our company does, and how <strong style="color: var(--ink);">Elite</strong> and <strong style="color: var(--ink);">eline.ind</strong> fit into our ecosystem.
                     </p>
+
+                    <div class="faq-cta-card">
+                        <div style="font-size: 0.94rem; font-weight: 600; color: var(--ink);">Need something more specific?</div>
+                        <p style="margin: 0.35rem 0 1rem; font-size: 0.86rem; color: var(--ink-muted);">
+                            Reach out directly and expect a reply {{ strtolower($company['response_window']) }}.
+                        </p>
+                        <a href="#contact" class="text-link">
+                            Send a direct inquiry
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
                 <div class="faq-list" data-reveal>
@@ -565,24 +615,36 @@
 
                     <div class="contact-meta">
                         @if (! empty($company['email']))
-                            <div class="contact-meta__row">
-                                <span class="contact-meta__label">Email</span>
-                                <a href="mailto:{{ $company['email'] }}" class="contact-meta__value">{{ $company['email'] }}</a>
+                            <div class="contact-row">
+                                <span class="contact-row__icon">@include('partials.icon', ['name' => 'mail'])</span>
+                                <div>
+                                    <span class="contact-meta__label">Email</span>
+                                    <a href="mailto:{{ $company['email'] }}" class="contact-meta__value">{{ $company['email'] }}</a>
+                                </div>
                             </div>
                         @endif
                         @if (! empty($company['phone']))
-                            <div class="contact-meta__row">
-                                <span class="contact-meta__label">Phone</span>
-                                <a href="tel:{{ preg_replace('/\s+/', '', $company['phone']) }}" class="contact-meta__value">{{ $company['phone'] }}</a>
+                            <div class="contact-row">
+                                <span class="contact-row__icon">@include('partials.icon', ['name' => 'terminal'])</span>
+                                <div>
+                                    <span class="contact-meta__label">Phone</span>
+                                    <a href="tel:{{ preg_replace('/\s+/', '', $company['phone']) }}" class="contact-meta__value">{{ $company['phone'] }}</a>
+                                </div>
                             </div>
                         @endif
-                        <div class="contact-meta__row">
-                            <span class="contact-meta__label">Location</span>
-                            <span class="contact-meta__value">{{ $company['location'] }}</span>
+                        <div class="contact-row">
+                            <span class="contact-row__icon">@include('partials.icon', ['name' => 'map-pin'])</span>
+                            <div>
+                                <span class="contact-meta__label">Location</span>
+                                <span class="contact-meta__value">{{ $company['location'] }}</span>
+                            </div>
                         </div>
-                        <div class="contact-meta__row">
-                            <span class="contact-meta__label">Working Hours</span>
-                            <span class="contact-meta__value">{{ $company['hours'] }}</span>
+                        <div class="contact-row">
+                            <span class="contact-row__icon">@include('partials.icon', ['name' => 'clock'])</span>
+                            <div>
+                                <span class="contact-meta__label">Working Hours</span>
+                                <span class="contact-meta__value">{{ $company['hours'] }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>

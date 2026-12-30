@@ -123,8 +123,29 @@
                         </div>
                         <h3>{{ $venture['name'] }}</h3>
                         <p>{{ $venture['summary'] }}</p>
+
+                        @if (! empty($venture['highlights']))
+                            <ul class="venture-card__list">
+                                @foreach ($venture['highlights'] as $item)
+                                    <li>
+                                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M3.2 8.2L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span>{{ $item }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
                     </article>
                 @endforeach
+            </div>
+
+            <div class="cta-band" style="background: var(--carbon-card); border: 1px solid var(--carbon-border);" data-reveal>
+                <h2>Have a question about Project Elite or eline.ind?</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                    <a href="{{ route('contact', ['topic' => 'elite']) }}" class="btn btn--light">Inquire About Elite</a>
+                    <a href="{{ route('contact', ['topic' => 'eline']) }}" class="btn btn--ghost-light">Inquire About eline.ind</a>
+                </div>
             </div>
         </div>
     </section>

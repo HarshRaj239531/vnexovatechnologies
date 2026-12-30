@@ -63,6 +63,24 @@
             <path d="M3 12L6 9M18 9L21 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
         </svg>
         @break
+    @case('mail')
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.65"/>
+            <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        @break
+    @case('map-pin')
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21C16 17 19 13.6 19 10C19 6.13 15.87 3 12 3C8.13 3 5 6.13 5 10C5 13.6 8 17 12 21Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+            <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.65"/>
+        </svg>
+        @break
+    @case('clock')
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.65"/>
+            <path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        @break
     @default
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.65"/>

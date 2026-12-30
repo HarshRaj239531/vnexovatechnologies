@@ -112,16 +112,26 @@
         });
     }
 
-    // Contact page quick topic pills
+    // Contact page quick topic pills (bidirectional sync with select)
     const topicPills = document.querySelectorAll('[data-topic-pill]');
     const topicSelect = document.querySelector('select[name="topic"]');
     if (topicPills.length && topicSelect) {
+        const syncPills = () => {
+            const current = topicSelect.value;
+            topicPills.forEach((p) => {
+                p.classList.toggle('is-active', p.getAttribute('data-topic-pill') === current);
+            });
+        };
+
+        syncPills();
+        topicSelect.addEventListener('change', syncPills);
+
         topicPills.forEach((pill) => {
             pill.addEventListener('click', () => {
                 const topic = pill.getAttribute('data-topic-pill');
                 if (topic) {
                     topicSelect.value = topic;
-                    topicPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+                    syncPills();
                 }
             });
         });

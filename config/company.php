@@ -229,18 +229,22 @@ return [
 
     'standards' => [
         [
+            'tag' => 'Clarity',
             'title' => 'Clarity by Design',
             'description' => 'Straightforward structure, calm visual hierarchy, and plain-language communication that respects every visitor’s time.',
         ],
         [
+            'tag' => 'Protection',
             'title' => 'Security & Trust',
             'description' => 'Strong safeguards, validated interactions, and responsible handling of inquiry data built into the foundation.',
         ],
         [
+            'tag' => 'Speed',
             'title' => 'Consistent Performance',
             'description' => 'Fast, responsive experiences engineered to feel effortless across desktop, tablet, and mobile networks.',
         ],
         [
+            'tag' => 'Stewardship',
             'title' => 'Accountable Partnership',
             'description' => 'Honest expectations, structured updates, and long-term thinking focused on durable outcomes over quick shortcuts.',
         ],
