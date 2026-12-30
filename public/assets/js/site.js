@@ -51,7 +51,7 @@
         });
     }
 
-    // Subtle Hero 3D tilt (desktop pointer only)
+    // Subtle Hero 3D tilt + light sheen (desktop pointer only)
     const heroSection = document.querySelector('[data-hero-section]');
     const heroFrame = document.querySelector('[data-hero-tilt]');
     if (heroSection && heroFrame && !prefersReducedMotion) {
@@ -60,6 +60,12 @@
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
             heroFrame.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+
+            const frameRect = heroFrame.getBoundingClientRect();
+            const fx = ((e.clientX - frameRect.left) / frameRect.width) * 100;
+            const fy = ((e.clientY - frameRect.top) / frameRect.height) * 100;
+            heroFrame.style.setProperty('--mx', `${fx.toFixed(1)}%`);
+            heroFrame.style.setProperty('--my', `${fy.toFixed(1)}%`);
         });
         heroSection.addEventListener('mouseleave', () => {
             heroFrame.style.transform = 'rotateX(0deg) rotateY(0deg)';
@@ -92,6 +98,34 @@
     initTabs('[data-cap-btn]', '[data-cap-panel]', 'data-cap-key');
     initTabs('[data-elite-tab]', '[data-elite-panel]', 'data-elite-key');
     initTabs('[data-process-btn]', '[data-process-banner]', 'data-process-key');
+
+    // Sync top progress track with How We Work cards
+    const processBtns = document.querySelectorAll('[data-process-btn]');
+    const processTrackBars = document.querySelectorAll('[data-process-track]');
+    if (processBtns.length && processTrackBars.length) {
+        processBtns.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                processTrackBars.forEach((bar, barIdx) => {
+                    bar.classList.toggle('is-active', barIdx === index);
+                });
+            });
+        });
+    }
+
+    // Contact page quick topic pills
+    const topicPills = document.querySelectorAll('[data-topic-pill]');
+    const topicSelect = document.querySelector('select[name="topic"]');
+    if (topicPills.length && topicSelect) {
+        topicPills.forEach((pill) => {
+            pill.addEventListener('click', () => {
+                const topic = pill.getAttribute('data-topic-pill');
+                if (topic) {
+                    topicSelect.value = topic;
+                    topicPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+                }
+            });
+        });
+    }
 
     // FAQ single-open accordion
     const faqItems = document.querySelectorAll('[data-faq-item]');

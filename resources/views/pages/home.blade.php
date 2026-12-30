@@ -12,20 +12,20 @@
         <div class="container hero__main">
             <div class="hero__split">
                 <div>
-                    <span class="eyebrow-pill">
+                    <span class="eyebrow-pill hero-anim hero-anim--1">
                         <span class="eyebrow-pill__dot" aria-hidden="true"></span>
                         {{ $company['name'] }} &middot; Corporate &amp; Ventures Hub
                     </span>
 
-                    <h1 id="hero-title" class="hero__title">
+                    <h1 id="hero-title" class="hero__title hero-anim hero-anim--2">
                         Building modern technology platforms that move ideas <span class="editorial-italic" style="color: #fff;">forward</span>.
                     </h1>
 
-                    <p class="hero__lead">
+                    <p class="hero__lead hero-anim hero-anim--3">
                         {{ $company['subtagline'] }} Explore what we do across digital services, our flagship project <strong style="color: #fff; font-weight: 600;">Elite</strong>, and our companion venture <strong style="color: #fff; font-weight: 600;">eline.ind</strong>.
                     </p>
 
-                    <div class="hero__actions">
+                    <div class="hero__actions hero-anim hero-anim--4">
                         <a href="#capabilities" class="btn btn--primary">
                             Explore What We Do
                             <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -55,8 +55,9 @@
                     </div>
                 </div>
 
-                <div class="hero-frame-wrap">
+                <div class="hero-frame-wrap hero-anim hero-anim--5">
                     <div class="hero-frame" data-hero-tilt>
+                        <div class="hero-frame__sheen" aria-hidden="true"></div>
                         <div class="hero-frame__media">
                             <img
                                 src="{{ asset('assets/images/hero-monolith.jpg') }}"
@@ -162,9 +163,13 @@
                 </figure>
             </div>
 
+            @php $pillarIcons = ['layers', 'compass', 'cube', 'shield']; @endphp
             <div class="pillars-strip" data-reveal>
-                @foreach ($company['pillars'] as $pillar)
+                @foreach ($company['pillars'] as $idx => $pillar)
                     <article class="pillar-item">
+                        <span class="pillar-item__icon">
+                            @include('partials.icon', ['name' => $pillarIcons[$idx % count($pillarIcons)]])
+                        </span>
                         <h3>{{ $pillar['title'] }}</h3>
                         <p>{{ $pillar['description'] }}</p>
                     </article>
@@ -404,6 +409,12 @@
 
             @php $processIcons = ['compass', 'layers', 'shield', 'rocket']; @endphp
 
+            <div class="process-track" aria-hidden="true" data-reveal>
+                @foreach ($company['process'] as $idx => $step)
+                    <div class="process-track__bar {{ $idx === 0 ? 'is-active' : '' }}" data-process-track></div>
+                @endforeach
+            </div>
+
             <div class="process-cards" data-reveal>
                 @foreach ($company['process'] as $idx => $step)
                     <button
@@ -475,7 +486,11 @@
                             @foreach ($company['stack'] as $group)
                                 <div class="domains-item">
                                     <div class="domains-item__cat">{{ $group['category'] }}</div>
-                                    <div class="domains-item__items">{{ $group['items'] }}</div>
+                                    <div class="domains-pills">
+                                        @foreach (explode(' · ', $group['items']) as $pill)
+                                            <span class="domain-pill">{{ $pill }}</span>
+                                        @endforeach
+                                    </div>
                                 </div>
                             @endforeach
                         </div>

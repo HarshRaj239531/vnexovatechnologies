@@ -54,6 +54,20 @@
                 </div>
 
                 <div data-reveal>
+                    <div class="topic-pills" aria-label="Quick topic selection">
+                        <button type="button" class="topic-pill is-active" data-topic-pill="general">
+                            <span>Company</span>
+                            <strong>General Inquiry</strong>
+                        </button>
+                        <button type="button" class="topic-pill" data-topic-pill="elite">
+                            <span>Flagship</span>
+                            <strong>Project Elite</strong>
+                        </button>
+                        <button type="button" class="topic-pill" data-topic-pill="eline">
+                            <span>Venture</span>
+                            <strong>eline.ind</strong>
+                        </button>
+                    </div>
                     @include('partials.inquiry-form', [
                         'company' => $company,
                         'sourcePage' => 'contact',
