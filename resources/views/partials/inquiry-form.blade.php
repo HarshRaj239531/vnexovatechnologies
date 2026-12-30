@@ -100,7 +100,7 @@
                     id="inquiry-message-{{ $sourcePage ?? 'contact' }}"
                     name="message"
                     class="form-control @error('message') is-invalid @enderror"
-                    placeholder="Tell us about your inquiry, project context, or question regarding Vnexova Technologies or eline.ind."
+                    placeholder="Share a brief note about your inquiry, service need, Project Elite, or eline.ind."
                     required
                 >{{ old('message') }}</textarea>
                 @error('message')

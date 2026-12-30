@@ -15,8 +15,8 @@ class CompanyWebsiteTest extends TestCase
         $routes = [
             '/' => 'Vnexova Technologies',
             '/about' => 'Thoughtful technology',
-            '/services' => 'Capabilities',
-            '/ventures' => 'eline.ind',
+            '/services' => 'Multi-service capabilities',
+            '/ventures' => 'Elite',
             '/contact' => 'Direct Channels',
             '/privacy' => 'Privacy Policy',
             '/terms' => 'Terms of Use',
@@ -27,14 +27,18 @@ class CompanyWebsiteTest extends TestCase
 
             $response->assertOk();
             $response->assertSee($expectedText, escape: false);
+            $response->assertDontSee('config/company.php', escape: false);
+            $response->assertDontSee('this repository', escape: false);
         }
     }
 
-    public function test_home_page_highlights_eline_ind_and_company_assets(): void
+    public function test_home_page_highlights_elite_project_eline_ind_and_assets(): void
     {
         $response = $this->get('/');
 
         $response->assertOk();
+        $response->assertSee('Elite', escape: false);
+        $response->assertSee('Unified Service Experience', escape: false);
         $response->assertSee('eline.ind', escape: false);
         $response->assertSee('assets/css/site.css', escape: false);
         $response->assertSee('assets/images/hero-monolith.jpg', escape: false);
@@ -43,14 +47,14 @@ class CompanyWebsiteTest extends TestCase
         $response->assertDontSee('@vite', escape: false);
     }
 
-    public function test_valid_contact_inquiry_is_stored_and_redirects_with_confirmation(): void
+    public function test_valid_elite_inquiry_is_stored_and_redirects_with_confirmation(): void
     {
         $response = $this->post(route('contact.store'), [
             'name' => 'Rohan Sharma',
             'email' => 'ROHAN@EXAMPLE.COM',
             'organization' => 'Sharma Digital',
-            'topic' => 'eline',
-            'message' => 'We would like to learn more about partnerships around eline.ind.',
+            'topic' => 'elite',
+            'message' => 'We would like to learn more about Project Elite and Vnexova services.',
             'source_page' => 'contact',
             'website' => '',
         ]);
@@ -62,7 +66,7 @@ class CompanyWebsiteTest extends TestCase
             'name' => 'Rohan Sharma',
             'email' => 'rohan@example.com',
             'organization' => 'Sharma Digital',
-            'topic' => 'eline',
+            'topic' => 'elite',
             'source_page' => 'contact',
             'status' => 'new',
         ]);
@@ -73,8 +77,8 @@ class CompanyWebsiteTest extends TestCase
         $response = $this->post(route('contact.store'), [
             'name' => 'Aarti Verma',
             'email' => 'aarti@example.com',
-            'topic' => 'general',
-            'message' => 'Hello, I have a general inquiry about Vnexova Technologies.',
+            'topic' => 'eline',
+            'message' => 'Hello, I have a question about eline.ind and Vnexova Technologies.',
             'source_page' => 'home',
         ]);
 

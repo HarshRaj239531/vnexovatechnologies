@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', $company['name'].' — Engineering Digital Foundations')
+@section('title', $company['name'].' — Technology Company & Project Elite Overview')
 @section('meta_description', $company['subtagline'])
 
 @section('content')
@@ -23,26 +23,26 @@
             <div class="hero__content">
                 <span class="eyebrow-pill">
                     <span class="pulse-dot" aria-hidden="true"></span>
-                    {{ $company['name'] }} &middot; Informative Corporate Hub
+                    {{ $company['name'] }} &middot; Official Informative Website
                 </span>
 
                 <h1 id="hero-title" class="display-title hero__title">
-                    Engineering digital foundations built to <span class="editorial-italic">endure</span>.
+                    Building modern technology platforms that move ideas <span class="editorial-italic">forward</span>.
                 </h1>
 
                 <p class="lead hero__lead">
-                    {{ $company['subtagline'] }} Home to our corporate identity, engineering standards, and ecosystem ventures—including our separate companion project, <strong style="color: #fff; font-weight: 600;">eline.ind</strong>.
+                    {{ $company['subtagline'] }} Explore what we do across digital services, our flagship project <strong style="color: #fff; font-weight: 600;">Elite</strong>, and our companion venture <strong style="color: #fff; font-weight: 600;">eline.ind</strong>.
                 </p>
 
                 <div class="hero__actions">
                     <a href="#capabilities" class="btn btn--primary">
-                        Explore Capabilities
+                        Explore What We Do
                         <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                             <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </a>
-                    <a href="#ventures" class="btn btn--ghost-light">
-                        View eline.ind Venture
+                    <a href="#elite" class="btn btn--ghost-light">
+                        Discover Project Elite
                     </a>
                 </div>
             </div>
@@ -52,15 +52,15 @@
             <div class="container hero__rail-grid">
                 <a href="#about" class="hero__rail-item">
                     <span class="hero__rail-idx">01</span>
-                    <span class="hero__rail-label">Company &amp; Philosophy</span>
+                    <span class="hero__rail-label">Who We Are</span>
                 </a>
                 <a href="#capabilities" class="hero__rail-item">
                     <span class="hero__rail-idx">02</span>
-                    <span class="hero__rail-label">Core Capabilities</span>
+                    <span class="hero__rail-label">What We Do</span>
                 </a>
-                <a href="#ventures" class="hero__rail-item">
+                <a href="#elite" class="hero__rail-item">
                     <span class="hero__rail-idx">03</span>
-                    <span class="hero__rail-label">Ecosystem &amp; eline.ind</span>
+                    <span class="hero__rail-label">Project Elite</span>
                 </a>
                 <a href="#contact" class="hero__rail-item">
                     <span class="hero__rail-idx">04</span>
@@ -77,10 +77,10 @@
                 <div data-reveal>
                     <p class="eyebrow">01 / Who We Are</p>
                     <h2 id="about-heading" class="manifesto-copy">
-                        Quiet engineering discipline for organizations that value <span class="editorial-italic">clarity</span> over hype.
+                        One company focused on <span class="editorial-italic">clarity</span>, multi-service capability, and lasting digital platforms.
                     </h2>
                     <p class="about-body">
-                        {{ $company['name'] }} is the parent company behind our technology practice and independent digital ventures. This website serves purely as our informative corporate home—documenting who we are, how we design and build dependable PHP/Laravel software, and how our ecosystem stays thoughtfully separated across projects like <strong>eline.ind</strong>.
+                        {{ $company['name'] }} is the parent company behind our technology services and independent digital initiatives. This website serves strictly as our informative company hub—giving clients, partners, and visitors a clear picture of what we do, how we work, and the vision behind projects like <strong>Elite</strong> and <strong>eline.ind</strong>.
                     </p>
                     <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
                         <a href="{{ route('about') }}" class="text-link">
@@ -90,7 +90,7 @@
                             </svg>
                         </a>
                         <a href="{{ route('ventures') }}" class="text-link">
-                            Explore ecosystem structure
+                            View projects &amp; ecosystem
                             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                 <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
@@ -106,7 +106,7 @@
                         decoding="async"
                     >
                     <figcaption class="media-caption">
-                        <span>Precision &middot; Simplicity &middot; Longevity</span>
+                        <span>Clarity &middot; Strategy &middot; Longevity</span>
                         <span>{{ $company['short_name'] }}</span>
                     </figcaption>
                 </figure>
@@ -129,13 +129,13 @@
         <div class="container">
             <div class="section-header" data-reveal>
                 <div>
-                    <p class="eyebrow">02 / Capabilities</p>
+                    <p class="eyebrow">02 / What We Do</p>
                     <h2 id="capabilities-heading" class="section-title">
-                        End-to-end engineering, designed for <span class="editorial-italic">real</span> operations.
+                        Versatile capabilities built for <span class="editorial-italic">real</span> business growth.
                     </h2>
                 </div>
                 <p class="section-header__desc">
-                    From clean informative company websites to structured backend APIs and long-term technical stewardship, every engagement emphasizes readability, security, and maintainability.
+                    From modern informative websites and multi-service platforms to strategy, reliability, and venture guidance, every area of work is structured around dependable outcomes.
                 </p>
             </div>
 
@@ -170,36 +170,36 @@
         </div>
     </section>
 
-    {{-- Ventures & eline.ind Spotlight --}}
-    <section id="ventures" class="section section--dark" aria-labelledby="ventures-heading">
+    {{-- Flagship Project Elite & Ecosystem --}}
+    <section id="elite" class="section section--dark" aria-labelledby="elite-heading">
         <div class="container">
             <div class="section-header" data-reveal>
                 <div>
-                    <p class="eyebrow eyebrow--dark">03 / Ecosystem &amp; Ventures</p>
-                    <h2 id="ventures-heading" class="section-title" style="color: #fff;">
-                        One parent company. <span class="editorial-italic">Distinct</span> platforms.
+                    <p class="eyebrow eyebrow--dark">03 / Projects &amp; Ecosystem</p>
+                    <h2 id="elite-heading" class="section-title" style="color: #fff;">
+                        Flagship project <span class="editorial-italic">Elite</span> &amp; our broader ecosystem.
                     </h2>
                 </div>
                 <p class="section-header__desc">
-                    This site represents {{ $company['name'] }} as an informative corporate hub. Operational projects and dedicated products live in separate environments so each stays focused and uncluttered.
+                    This site provides a clear, informative overview of what {{ $company['name'] }} builds. Operational platforms—including <strong>Elite</strong> and companion venture <strong>eline.ind</strong>—live in dedicated spaces so every initiative stays focused.
                 </p>
             </div>
 
             @php
-                $featuredVenture = collect($company['ventures'])->firstWhere('featured', true);
-                $secondaryVentures = collect($company['ventures'])->where('featured', false)->values();
+                $elite = $company['elite_project'] ?? null;
+                $ventures = $company['ventures'] ?? [];
             @endphp
 
-            @if ($featuredVenture)
-                <article class="venture-featured" id="eline-ind" data-reveal>
+            @if ($elite)
+                <article class="venture-featured" data-reveal>
                     <div class="venture-featured__body">
-                        <span class="venture-badge">{{ $featuredVenture['label'] }}</span>
-                        <h3 class="venture-featured__name">{{ $featuredVenture['name'] }}</h3>
-                        <p class="venture-featured__summary">{{ $featuredVenture['summary'] }}</p>
-                        <p class="venture-featured__note">{{ $featuredVenture['details'] }}</p>
+                        <span class="venture-badge">{{ $elite['label'] }}</span>
+                        <h3 class="venture-featured__name">{{ $elite['name'] }}</h3>
+                        <p class="venture-featured__summary">{{ $elite['summary'] }}</p>
+                        <p class="venture-featured__note">{{ $elite['details'] }}</p>
 
                         <ul class="venture-highlights">
-                            @foreach ($featuredVenture['highlights'] as $highlight)
+                            @foreach ($elite['highlights'] as $highlight)
                                 <li>
                                     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                         <path d="M3.2 8.2L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -210,23 +210,23 @@
                         </ul>
 
                         <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-                            @if (! empty($featuredVenture['url']))
-                                <a href="{{ $featuredVenture['url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-                                    Visit {{ $featuredVenture['name'] }}
+                            @if (! empty($elite['url']))
+                                <a href="{{ $elite['url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                                    Visit {{ $elite['name'] }}
                                     <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                         <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </a>
                             @else
                                 <a href="{{ route('ventures') }}" class="btn btn--light">
-                                    Explore Ecosystem Details
+                                    Explore Full Project Overview
                                     <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                         <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </a>
                             @endif
-                            <a href="{{ route('contact', ['topic' => 'eline']) }}" class="btn btn--ghost-light">
-                                Ask About eline.ind
+                            <a href="{{ route('contact', ['topic' => 'elite']) }}" class="btn btn--ghost-light">
+                                Ask About Project Elite
                             </a>
                         </div>
                     </div>
@@ -234,17 +234,27 @@
                     <div class="venture-featured__media">
                         <img
                             src="{{ asset('assets/images/venture-eline.jpg') }}"
-                            alt="Layered translucent dark glass plates representing the independent eline.ind platform architecture"
+                            alt="Layered translucent dark glass plates representing the modular architecture of Project Elite"
                             loading="lazy"
                             decoding="async"
                         >
                     </div>
                 </article>
+
+                <div class="elite-modules-grid" data-reveal>
+                    @foreach ($elite['modules'] as $module)
+                        <article class="elite-module-card">
+                            <span class="elite-module-card__idx">{{ $module['index'] }}</span>
+                            <h3 class="elite-module-card__title">{{ $module['title'] }}</h3>
+                            <p class="elite-module-card__desc">{{ $module['description'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
             @endif
 
-            <div class="venture-secondary-grid" data-reveal>
-                @foreach ($secondaryVentures as $venture)
-                    <article class="venture-card">
+            <div class="venture-secondary-grid" id="ventures" data-reveal>
+                @foreach ($ventures as $venture)
+                    <article class="venture-card" id="{{ $venture['slug'] }}">
                         <div class="venture-card__meta">
                             <span class="venture-card__label">{{ $venture['label'] }}</span>
                             <span class="status-chip {{ $venture['status'] === 'Live Hub' ? 'status-chip--live' : '' }}">{{ $venture['status'] }}</span>
@@ -257,7 +267,7 @@
         </div>
     </section>
 
-    {{-- Engineering Process --}}
+    {{-- How We Work --}}
     <section id="process" class="section section--paper" aria-labelledby="process-heading">
         <div class="container">
             <div class="section-header" data-reveal>
@@ -268,7 +278,7 @@
                     </h2>
                 </div>
                 <p class="section-header__desc">
-                    Predictable delivery starts with clear scope and disciplined architecture. Every stage leaves behind tangible decisions and readable documentation.
+                    Predictable delivery begins with clear priorities and disciplined planning. Every stage brings transparency, thoughtful decisions, and dependable execution.
                 </p>
             </div>
 
@@ -289,14 +299,14 @@
         </div>
     </section>
 
-    {{-- Standards & Technology Foundation --}}
+    {{-- Standards & Expertise --}}
     <section id="standards" class="section section--paper-alt" aria-labelledby="standards-heading">
         <div class="container">
             <div class="section-header section-header--narrow" data-reveal>
                 <div>
-                    <p class="eyebrow">05 / Engineering Standards</p>
+                    <p class="eyebrow">05 / Our Standards</p>
                     <h2 id="standards-heading" class="section-title">
-                        Foundations you can trust without chasing every <span class="editorial-italic">trend</span>.
+                        Foundations you can rely on without chasing every <span class="editorial-italic">trend</span>.
                     </h2>
                 </div>
             </div>
@@ -331,7 +341,7 @@
                         Clear answers upfront.
                     </h2>
                     <p class="section-header__desc" style="margin-top: 1.1rem; max-width: 38ch;">
-                        Key details about {{ $company['name'] }}, how this informative website fits alongside <strong>eline.ind</strong>, and how to connect with us.
+                        Key details about {{ $company['name'] }}, what our company does, and how <strong>Elite</strong> and <strong>eline.ind</strong> fit into our ecosystem.
                     </p>
                 </div>
 
@@ -362,7 +372,7 @@
                         Let's talk about what you're <span class="editorial-italic">building</span>.
                     </h2>
                     <p class="section-header__desc" style="margin-top: 1.15rem; max-width: 44ch;">
-                        Whether you have a general question about {{ $company['name'] }}, want to discuss a new web platform, or want to connect regarding our companion project <strong>eline.ind</strong>, send a note below.
+                        Have a question about {{ $company['name'] }}, our services, flagship project <strong>Elite</strong>, or companion venture <strong>eline.ind</strong>? Send us a direct note below.
                     </p>
 
                     <div class="contact-meta">

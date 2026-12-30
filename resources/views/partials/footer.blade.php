@@ -15,7 +15,7 @@
                     </span>
                 </a>
                 <p class="footer-brand__copy">
-                    The main informative corporate website for {{ $company['name'] }}. Focused on clear software engineering, digital foundations, and independent ventures including eline.ind.
+                    The main informative corporate website for {{ $company['name'] }}—showcasing what our company does, our flagship project Elite, and our companion venture eline.ind.
                 </p>
             </div>
 
@@ -30,11 +30,11 @@
             </div>
 
             <div>
-                <h2 class="footer-col__title">Ecosystem</h2>
+                <h2 class="footer-col__title">Projects</h2>
                 <ul class="footer-links">
-                    <li><a href="{{ route('ventures') }}">Ventures Overview</a></li>
-                    <li><a href="{{ route('ventures') }}#eline-ind">eline.ind (Companion Project)</a></li>
-                    <li><a href="{{ route('home') }}#process">Engineering Process</a></li>
+                    <li><a href="{{ route('ventures') }}">Projects &amp; Ecosystem</a></li>
+                    <li><a href="{{ route('ventures') }}#elite">Project Elite</a></li>
+                    <li><a href="{{ route('ventures') }}#eline-ind">eline.ind</a></li>
                     <li><a href="{{ route('home') }}#faq">FAQ</a></li>
                 </ul>
             </div>

@@ -26,17 +26,17 @@
 
                 <h2>Information You Submit</h2>
                 <p>
-                    When you voluntarily submit the contact or inquiry form, we store the details you provide (name, email address, optional organization name, inquiry topic, and message) in our application database strictly so we can review and respond to your inquiry.
+                    When you voluntarily submit the inquiry form, we store the details you provide (name, email address, optional organization name, inquiry topic, and message) solely so our team can review and respond to your request.
                 </p>
 
-                <h2>Companion Projects</h2>
+                <h2>Separate Projects</h2>
                 <p>
-                    Our separate companion project <strong>eline.ind</strong> operates independently on its own platform. When linked externally, please review any policies specific to that platform.
+                    Our flagship project <strong>Elite</strong> and companion venture <strong>eline.ind</strong> operate on dedicated platforms separate from this informative company website. When visiting those external properties, please review any policies specific to each platform.
                 </p>
 
                 <h2>Data Protection &amp; Retention</h2>
                 <p>
-                    We apply standard web security protections including CSRF verification, input validation, rate limiting, and restricted server access. Inquiry records are retained only as long as reasonably required to manage communication or fulfill legal obligations.
+                    We apply standard web security safeguards to protect submitted information and retain inquiry records only as long as reasonably required to manage communication or fulfill legal obligations.
                 </p>
 
                 <h2>Contact Regarding Privacy</h2>

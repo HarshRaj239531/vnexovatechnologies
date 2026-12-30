@@ -1,18 +1,18 @@
 @extends('layouts.site')
 
-@section('title', 'Ecosystem & Ventures — '.$company['name'])
-@section('meta_description', 'How '.$company['name'].' organizes its corporate informative hub alongside independent companion project eline.ind and future R&D initiatives.')
+@section('title', 'Projects & Ecosystem — '.$company['name'])
+@section('meta_description', 'Informative overview of '.$company['name'].' projects—featuring flagship multi-service initiative Elite and companion venture eline.ind.')
 
 @section('content')
     <section class="page-hero">
         <div class="container">
             <div class="page-hero__inner">
-                <p class="eyebrow eyebrow--dark">Ecosystem &amp; Ventures</p>
+                <p class="eyebrow eyebrow--dark">Projects &amp; Ecosystem</p>
                 <h1 class="page-title">
-                    Separate platforms, united by <span class="editorial-italic">one</span> standard.
+                    Distinct projects, united under <span class="editorial-italic">one</span> company standard.
                 </h1>
                 <p class="lead page-hero__lead">
-                    {{ $company['name'] }} acts as the parent company hub—giving our main corporate website room to remain crisp and informative while companion projects like <strong>eline.ind</strong> operate independently.
+                    An informative look at how {{ $company['name'] }} organizes its main corporate website alongside flagship project <strong>Elite</strong> and companion venture <strong>eline.ind</strong>.
                 </p>
             </div>
         </div>
@@ -21,20 +21,20 @@
     <section class="section section--dark">
         <div class="container">
             @php
-                $featuredVenture = collect($company['ventures'])->firstWhere('featured', true);
-                $secondaryVentures = collect($company['ventures'])->where('featured', false)->values();
+                $elite = $company['elite_project'] ?? null;
+                $ventures = $company['ventures'] ?? [];
             @endphp
 
-            @if ($featuredVenture)
-                <article class="venture-featured" id="eline-ind" data-reveal>
+            @if ($elite)
+                <article class="venture-featured" id="elite" data-reveal>
                     <div class="venture-featured__body">
-                        <span class="venture-badge">{{ $featuredVenture['label'] }}</span>
-                        <h2 class="venture-featured__name">{{ $featuredVenture['name'] }}</h2>
-                        <p class="venture-featured__summary">{{ $featuredVenture['summary'] }}</p>
-                        <p class="venture-featured__note">{{ $featuredVenture['details'] }}</p>
+                        <span class="venture-badge">{{ $elite['label'] }}</span>
+                        <h2 class="venture-featured__name">{{ $elite['name'] }}</h2>
+                        <p class="venture-featured__summary">{{ $elite['summary'] }}</p>
+                        <p class="venture-featured__note">{{ $elite['details'] }}</p>
 
                         <ul class="venture-highlights">
-                            @foreach ($featuredVenture['highlights'] as $highlight)
+                            @foreach ($elite['highlights'] as $highlight)
                                 <li>
                                     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                         <path d="M3.2 8.2L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -45,16 +45,16 @@
                         </ul>
 
                         <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-                            @if (! empty($featuredVenture['url']))
-                                <a href="{{ $featuredVenture['url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-                                    Open {{ $featuredVenture['name'] }}
+                            @if (! empty($elite['url']))
+                                <a href="{{ $elite['url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                                    Open {{ $elite['name'] }}
                                     <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                         <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </a>
                             @endif
-                            <a href="{{ route('contact', ['topic' => 'eline']) }}" class="btn btn--light">
-                                Inquire About eline.ind
+                            <a href="{{ route('contact', ['topic' => 'elite']) }}" class="btn btn--light">
+                                Inquire About Project Elite
                                 <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                     <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
@@ -65,15 +65,25 @@
                     <div class="venture-featured__media">
                         <img
                             src="{{ asset('assets/images/venture-eline.jpg') }}"
-                            alt="Layered translucent glass plates symbolizing the decoupled architecture of eline.ind"
+                            alt="Layered translucent glass plates symbolizing the modular architecture of Project Elite"
                             loading="lazy"
                             decoding="async"
                         >
                     </div>
                 </article>
+
+                <div class="elite-modules-grid" data-reveal>
+                    @foreach ($elite['modules'] as $module)
+                        <article class="elite-module-card">
+                            <span class="elite-module-card__idx">{{ $module['index'] }}</span>
+                            <h3 class="elite-module-card__title">{{ $module['title'] }}</h3>
+                            <p class="elite-module-card__desc">{{ $module['description'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
             @endif
 
-            <div class="arch-diagram" aria-label="Company and venture separation architecture" data-reveal>
+            <div class="arch-diagram" aria-label="Company and project structure" data-reveal>
                 <div class="arch-diagram__root">
                     <div class="arch-diagram__root-label">Parent Company</div>
                     <div class="arch-diagram__root-title">{{ $company['name'] }}</div>
@@ -83,24 +93,24 @@
                     <div class="arch-node">
                         <div class="arch-node__tag">Active &middot; This Site</div>
                         <div class="arch-node__name">Corporate Hub</div>
-                        <p class="arch-node__desc">Pure PHP/Laravel informative website covering company identity, capabilities, standards, and contact.</p>
+                        <p class="arch-node__desc">Our informative company website presenting who we are, our services, and ecosystem overview.</p>
                     </div>
                     <div class="arch-node arch-node--accent">
-                        <div class="arch-node__tag">Second Project</div>
-                        <div class="arch-node__name">eline.ind</div>
-                        <p class="arch-node__desc">Separate platform and codebase operated independently with its own dedicated roadmap and experience.</p>
+                        <div class="arch-node__tag">Flagship Project</div>
+                        <div class="arch-node__name">Elite</div>
+                        <p class="arch-node__desc">Dedicated multi-service platform initiative guided by Vnexova Technologies with an independent roadmap.</p>
                     </div>
                     <div class="arch-node">
-                        <div class="arch-node__tag">Future &middot; R&amp;D</div>
-                        <div class="arch-node__name">Next Initiatives</div>
-                        <p class="arch-node__desc">Upcoming internal tools and digital ventures spun out into clean dedicated homes when ready.</p>
+                        <div class="arch-node__tag">Second Project</div>
+                        <div class="arch-node__name">eline.ind</div>
+                        <p class="arch-node__desc">Independent companion venture operating separately with its own dedicated platform and identity.</p>
                     </div>
                 </div>
             </div>
 
             <div class="venture-secondary-grid" style="margin-top: 2rem;" data-reveal>
-                @foreach ($secondaryVentures as $venture)
-                    <article class="venture-card">
+                @foreach ($ventures as $venture)
+                    <article class="venture-card" id="{{ $venture['slug'] }}">
                         <div class="venture-card__meta">
                             <span class="venture-card__label">{{ $venture['label'] }}</span>
                             <span class="status-chip {{ $venture['status'] === 'Live Hub' ? 'status-chip--live' : '' }}">{{ $venture['status'] }}</span>

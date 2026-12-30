@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'About — '.$company['name'])
-@section('meta_description', 'Learn about '.$company['name'].', our engineering philosophy, core values, and how our corporate website stays cleanly separated from companion venture eline.ind.')
+@section('meta_description', 'Learn about '.$company['name'].', our multi-service vision, core values, flagship project Elite, and companion venture eline.ind.')
 
 @section('content')
     <section class="page-hero">
@@ -9,10 +9,10 @@
             <div class="page-hero__inner">
                 <p class="eyebrow eyebrow--dark">About {{ $company['short_name'] }}</p>
                 <h1 class="page-title">
-                    Thoughtful technology, built with <span class="editorial-italic">restraint</span> and rigor.
+                    Thoughtful technology, built with <span class="editorial-italic">clarity</span> and purpose.
                 </h1>
                 <p class="lead page-hero__lead">
-                    {{ $company['name'] }} exists to build dependable digital foundations—pairing clean PHP and Laravel engineering with calm, authoritative product presentation.
+                    {{ $company['name'] }} is a multi-service technology company designing dependable digital products, scalable platforms, and focused independent ventures.
                 </p>
             </div>
         </div>
@@ -24,13 +24,13 @@
                 <div data-reveal>
                     <p class="eyebrow">Our Direction</p>
                     <h2 class="manifesto-copy">
-                        Main company clarity on the front. Focused ventures underneath.
+                        Company clarity on the front. Focused initiatives underneath.
                     </h2>
                     <p class="about-body">
-                        Many companies crowd their main website with unrelated product dashboards, cluttered experiments, and noisy marketing banners. We deliberately chose a different model. This repository is strictly our authoritative, informative company website—giving visitors, partners, and clients an immediate, clear view of who we are and how we operate.
+                        Rather than crowding one website with unrelated dashboards and cluttered menus, {{ $company['name'] }} keeps this corporate website strictly informative—clearly presenting what our company does, our capabilities, our guiding standards, and how to connect with us.
                     </p>
                     <p class="about-body" style="margin-bottom: 0;">
-                        Meanwhile, our companion project <strong>eline.ind</strong> lives independently on its own dedicated platform and roadmap. That separation keeps both initiatives sharp, maintainable, and fast.
+                        Our flagship project <strong>Elite</strong> and companion venture <strong>eline.ind</strong> each hold their own focused scope and dedicated roadmap, allowing every initiative to evolve cleanly while representing Vnexova’s commitment to quality.
                     </p>
                 </div>
 
@@ -43,7 +43,7 @@
                     >
                     <figcaption class="media-caption">
                         <span>{{ $company['name'] }}</span>
-                        <span>Editorial Philosophy</span>
+                        <span>Company Philosophy</span>
                     </figcaption>
                 </figure>
             </div>
@@ -75,10 +75,10 @@
         <div class="container">
             <div class="cta-band" data-reveal>
                 <h2 class="cta-band__title">
-                    Want to explore our ventures or start a direct conversation?
+                    Explore Project Elite and eline.ind, or start a direct conversation.
                 </h2>
                 <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-                    <a href="{{ route('ventures') }}" class="btn btn--ghost-light">Explore Ecosystem</a>
+                    <a href="{{ route('ventures') }}" class="btn btn--ghost-light">View Projects</a>
                     <a href="{{ route('contact') }}" class="btn btn--primary">
                         Contact Us
                         <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">

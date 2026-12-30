@@ -21,7 +21,7 @@
             <div class="prose">
                 <h2>Informative Purpose</h2>
                 <p>
-                    All content published on this website is provided for general informational purposes regarding {{ $company['name'] }}, its capabilities, engineering approach, and ecosystem ventures including <strong>eline.ind</strong>. Nothing here constitutes a binding service agreement unless formalized in writing.
+                    All content published on this website is provided for general informational purposes regarding {{ $company['name'] }}, what our company does, flagship project <strong>Elite</strong>, and companion venture <strong>eline.ind</strong>. Nothing here constitutes a binding service agreement unless formalized in writing.
                 </p>
 
                 <h2>Acceptable Use</h2>
@@ -31,9 +31,9 @@
                     <li>Do not reproduce brand graphics or proprietary copy without permission.</li>
                 </ul>
 
-                <h2>Separate Ventures</h2>
+                <h2>Separate Initiatives</h2>
                 <p>
-                    References to <strong>eline.ind</strong> describe an independent companion project operated outside this corporate website. Specific services, transactions, or terms for companion ventures are governed separately on their respective platforms.
+                    References to <strong>Elite</strong> and <strong>eline.ind</strong> describe distinct initiatives operated outside this corporate website. Specific services, engagements, or terms for those platforms are governed separately.
                 </p>
 
                 <h2>Updates &amp; Contact</h2>

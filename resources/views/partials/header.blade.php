@@ -3,7 +3,7 @@
         ['label' => 'Home', 'route' => 'home', 'num' => '01'],
         ['label' => 'About', 'route' => 'about', 'num' => '02'],
         ['label' => 'Services', 'route' => 'services', 'num' => '03'],
-        ['label' => 'Ventures', 'route' => 'ventures', 'num' => '04'],
+        ['label' => 'Projects', 'route' => 'ventures', 'num' => '04'],
         ['label' => 'Contact', 'route' => 'contact', 'num' => '05'],
     ];
 @endphp

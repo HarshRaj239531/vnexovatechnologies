@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'Contact — '.$company['name'])
-@section('meta_description', 'Get in touch with '.$company['name'].' for general inquiries, web engineering projects, partnerships, or questions regarding companion venture eline.ind.')
+@section('meta_description', 'Get in touch with '.$company['name'].' for general inquiries, multi-service solutions, partnerships, Project Elite, or eline.ind.')
 
 @section('content')
     <section class="page-hero">
@@ -12,7 +12,7 @@
                     Start a direct <span class="editorial-italic">conversation</span>.
                 </h1>
                 <p class="lead page-hero__lead">
-                    Reach out for corporate inquiries, software engineering discussions, partnerships, or questions regarding our companion project <strong>eline.ind</strong>.
+                    Reach out regarding {{ $company['name'] }}, our services, partnerships, flagship project <strong>Elite</strong>, or companion venture <strong>eline.ind</strong>.
                 </p>
             </div>
         </div>
@@ -25,7 +25,7 @@
                     <p class="eyebrow">Direct Channels</p>
                     <h2 class="section-title">Clear, human communication.</h2>
                     <p class="section-header__desc" style="margin-top: 1rem; max-width: 44ch;">
-                        Every message submitted through this form is stored securely and reviewed directly. We aim to reply {{ strtolower($company['response_window']) }}.
+                        Every message submitted here is reviewed directly by our team. We aim to reply {{ strtolower($company['response_window']) }}.
                     </p>
 
                     <div class="contact-meta contact-meta--light">

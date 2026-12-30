@@ -1,18 +1,18 @@
 @extends('layouts.site')
 
-@section('title', 'Capabilities & Services — '.$company['name'])
-@section('meta_description', 'Explore '.$company['name'].' engineering capabilities across PHP/Laravel web applications, API architecture, product design, commerce portals, deployment reliability, and advisory.')
+@section('title', 'Services & Capabilities — '.$company['name'])
+@section('meta_description', 'Explore what '.$company['name'].' does across digital product engineering, cloud and platform systems, strategy, multi-service solutions, security, and venture advisory.')
 
 @section('content')
     <section class="page-hero">
         <div class="container">
             <div class="page-hero__inner">
-                <p class="eyebrow eyebrow--dark">Capabilities</p>
+                <p class="eyebrow eyebrow--dark">What We Do</p>
                 <h1 class="page-title">
-                    Practical engineering, tailored for <span class="editorial-italic">lasting</span> value.
+                    Multi-service capabilities built for <span class="editorial-italic">lasting</span> value.
                 </h1>
                 <p class="lead page-hero__lead">
-                    Every capability below reflects our core focus: clean software foundations, clear architecture, responsive interfaces, and predictable operations.
+                    Every area below reflects what {{ $company['name'] }} delivers—combining clear strategy, thoughtful design, dependable engineering, and long-term vision.
                 </p>
             </div>
         </div>
@@ -30,7 +30,7 @@
                             <p class="service-detail-card__fit"><strong>Best fit:</strong> {{ $capability['ideal_for'] }}</p>
                         </div>
                         <div class="service-detail-card__deliverables">
-                            <h3>Typical Deliverables</h3>
+                            <h3>Key Deliverables</h3>
                             <ul class="cap-card__list" style="border-top: 0; padding-top: 0; margin: 0;">
                                 @foreach ($capability['deliverables'] as $item)
                                     <li>{{ $item }}</li>
@@ -47,8 +47,8 @@
         <div class="container">
             <div class="section-header section-header--narrow" data-reveal>
                 <div>
-                    <p class="eyebrow">Technology Foundation</p>
-                    <h2 class="section-title">Proven, maintainable tools chosen for longevity.</h2>
+                    <p class="eyebrow">Areas of Expertise</p>
+                    <h2 class="section-title">Structured domains that power modern platforms.</h2>
                 </div>
             </div>
 
@@ -63,10 +63,10 @@
 
             <div class="cta-band" style="margin-top: 3.5rem;" data-reveal>
                 <h2 class="cta-band__title">
-                    Have a project scope or technical question in mind?
+                    Interested in our services or learning how they power Project Elite?
                 </h2>
                 <a href="{{ route('contact', ['topic' => 'project']) }}" class="btn btn--primary">
-                    Discuss Your Project
+                    Start a Conversation
                     <svg class="arrow-move" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>

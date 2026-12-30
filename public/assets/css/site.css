@@ -1147,6 +1147,50 @@ a.hero__rail-item:hover .hero__rail-label {
     object-fit: cover;
 }
 
+.elite-modules-grid {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.elite-module-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--obsidian-border);
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.elite-module-card:hover {
+    border-color: rgba(90, 129, 255, 0.35);
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.elite-module-card__idx {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-bright);
+    margin-bottom: 0.7rem;
+}
+
+.elite-module-card__title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #fff;
+    margin: 0 0 0.45rem;
+}
+
+.elite-module-card__desc {
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--ink-light-muted);
+    margin: 0;
+}
+
 .venture-secondary-grid {
     margin-top: 1.5rem;
     display: grid;
@@ -2012,7 +2056,8 @@ textarea.form-control {
 
     .pillars-strip,
     .standards-grid,
-    .stack-table {
+    .stack-table,
+    .elite-modules-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -2102,6 +2147,7 @@ textarea.form-control {
     .pillars-strip,
     .standards-grid,
     .stack-table,
+    .elite-modules-grid,
     .form-grid,
     .footer-grid {
         grid-template-columns: 1fr;
