@@ -27,12 +27,13 @@ class CompanyWebsiteTest extends TestCase
 
             $response->assertOk();
             $response->assertSee($expectedText, escape: false);
+            $response->assertSee('app-bootstrap', escape: false);
             $response->assertDontSee('config/company.php', escape: false);
             $response->assertDontSee('this repository', escape: false);
         }
     }
 
-    public function test_home_page_highlights_elite_project_eline_ind_and_assets(): void
+    public function test_home_page_bootstraps_elite_eline_ind_and_react_bundle(): void
     {
         $response = $this->get('/');
 
@@ -40,19 +41,15 @@ class CompanyWebsiteTest extends TestCase
         $response->assertSee('Elite', escape: false);
         $response->assertSee('Unified Service Experience', escape: false);
         $response->assertSee('eline.ind', escape: false);
-        $response->assertSee('assets/css/site.css', escape: false);
-        $response->assertSee('assets/images/hero-monolith.jpg', escape: false);
-        $response->assertSee('assets/images/venture-eline.jpg', escape: false);
-        $response->assertSee('assets/images/studio-craft.jpg', escape: false);
-        $response->assertDontSee('@vite', escape: false);
+        $response->assertSee('/build/assets/', escape: false);
     }
 
     public function test_valid_elite_inquiry_is_stored_and_redirects_with_confirmation(): void
     {
         $response = $this->post(route('contact.store'), [
-            'name' => 'Rohan Sharma',
-            'email' => 'ROHAN@EXAMPLE.COM',
-            'organization' => 'Sharma Digital',
+            'name' => 'Jordan Taylor',
+            'email' => 'JORDAN@EXAMPLE.COM',
+            'organization' => 'Taylor Ventures',
             'topic' => 'elite',
             'message' => 'We would like to learn more about Project Elite and Vnexova services.',
             'source_page' => 'contact',
@@ -63,9 +60,9 @@ class CompanyWebsiteTest extends TestCase
         $response->assertSessionHas('inquiry_success');
 
         $this->assertDatabaseHas('inquiries', [
-            'name' => 'Rohan Sharma',
-            'email' => 'rohan@example.com',
-            'organization' => 'Sharma Digital',
+            'name' => 'Jordan Taylor',
+            'email' => 'jordan@example.com',
+            'organization' => 'Taylor Ventures',
             'topic' => 'elite',
             'source_page' => 'contact',
             'status' => 'new',
@@ -75,8 +72,8 @@ class CompanyWebsiteTest extends TestCase
     public function test_home_inquiry_redirects_back_to_contact_section_anchor(): void
     {
         $response = $this->post(route('contact.store'), [
-            'name' => 'Aarti Verma',
-            'email' => 'aarti@example.com',
+            'name' => 'Morgan Lee',
+            'email' => 'morgan@example.com',
             'topic' => 'eline',
             'message' => 'Hello, I have a question about eline.ind and Vnexova Technologies.',
             'source_page' => 'home',

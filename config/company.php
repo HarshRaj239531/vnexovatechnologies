@@ -8,8 +8,8 @@ return [
     'domain' => env('COMPANY_DOMAIN', 'vnexovatechnologies.com'),
     'email' => env('COMPANY_EMAIL', 'contact@vnexovatechnologies.com'),
     'phone' => env('COMPANY_PHONE', ''),
-    'location' => env('COMPANY_LOCATION', 'India · Serving Globally'),
-    'hours' => 'Mon – Sat, 10:00 AM – 6:30 PM IST',
+    'location' => env('COMPANY_LOCATION', 'United States · Serving Globally'),
+    'hours' => 'Mon – Fri, 9:00 AM – 6:00 PM EST',
     'response_window' => 'Within 1 business day',
 
     'socials' => [

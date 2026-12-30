@@ -1,65 +1,12 @@
 @extends('layouts.site')
 
+@section('page_key', 'contact')
 @section('title', 'Contact — '.$company['name'])
 @section('meta_description', 'Get in touch with '.$company['name'].' for general inquiries, multi-service solutions, partnerships, Project Elite, or eline.ind.')
 
-@section('content')
-    <section class="page-hero">
-        <div class="container">
-            <div class="page-hero__inner">
-                <p class="eyebrow eyebrow--dark">Contact</p>
-                <h1 class="page-title">
-                    Start a direct <span class="editorial-italic">conversation</span>.
-                </h1>
-                <p class="lead page-hero__lead">
-                    Reach out regarding {{ $company['name'] }}, our services, partnerships, flagship project <strong>Elite</strong>, or companion venture <strong>eline.ind</strong>.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section--paper">
-        <div class="container">
-            <div class="contact-grid">
-                <div data-reveal>
-                    <p class="eyebrow">Direct Channels</p>
-                    <h2 class="section-title">Clear, human communication.</h2>
-                    <p class="section-header__desc" style="margin-top: 1rem; max-width: 44ch;">
-                        Every message submitted here is reviewed directly by our team. We aim to reply {{ strtolower($company['response_window']) }}.
-                    </p>
-
-                    <div class="contact-meta contact-meta--light">
-                        @if (! empty($company['email']))
-                            <div class="contact-meta__row">
-                                <span class="contact-meta__label">Email</span>
-                                <a href="mailto:{{ $company['email'] }}" class="contact-meta__value">{{ $company['email'] }}</a>
-                            </div>
-                        @endif
-                        @if (! empty($company['phone']))
-                            <div class="contact-meta__row">
-                                <span class="contact-meta__label">Phone</span>
-                                <a href="tel:{{ preg_replace('/\s+/', '', $company['phone']) }}" class="contact-meta__value">{{ $company['phone'] }}</a>
-                            </div>
-                        @endif
-                        <div class="contact-meta__row">
-                            <span class="contact-meta__label">Location</span>
-                            <span class="contact-meta__value">{{ $company['location'] }}</span>
-                        </div>
-                        <div class="contact-meta__row">
-                            <span class="contact-meta__label">Working Hours</span>
-                            <span class="contact-meta__value">{{ $company['hours'] }}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div data-reveal>
-                    @include('partials.inquiry-form', [
-                        'company' => $company,
-                        'sourcePage' => 'contact',
-                        'theme' => 'light',
-                    ])
-                </div>
-            </div>
-        </div>
-    </section>
+@section('seo_fallback')
+    <main>
+        <h1>Contact {{ $company['name'] }}</h1>
+        <p>Direct Channels &amp; Inquiry Form.</p>
+    </main>
 @endsection

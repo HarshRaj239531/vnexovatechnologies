@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@source '../../resources/views/**/*.blade.php';
+@source '../js/**/*.{js,jsx}';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-carbon: #0b0c0e;
+    --color-carbon-elevated: #121418;
+    --color-carbon-border: rgba(244, 243, 239, 0.11);
+
+    --color-alabaster: #f9f8f6;
+    --color-stone: #efede7;
+    --color-stone-border: rgba(17, 18, 22, 0.1);
+
+    --color-ink: #111216;
+    --color-ink-muted: #555963;
+
+    --color-sapphire: #1a4bff;
+    --color-sapphire-hover: #123ee0;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-alabaster);
+        color: var(--color-ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+    }
+
+    ::selection {
+        background-color: rgba(26, 75, 255, 0.18);
+        color: inherit;
+    }
+}
+
+.editorial-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.hairline-grid-dark {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
